@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hac Başvuru Formu</title>
+  <meta name="description" content="Hac Başvuru Formu">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+                   "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(210,226,211,.55), transparent 32%),
+        radial-gradient(circle at 86% 82%, rgba(224,232,214,.65), transparent 35%),
+        #f7f8f3;
+      color: #153d31;
+      padding: 36px 18px 54px;
+    }
+    .page { width: 100%; max-width: 680px; margin: 0 auto; }
+    .card {
+      background: rgba(255,255,255,.96);
+      border-radius: 38px;
+      padding: 56px 58px 38px;
+      box-shadow: 0 18px 55px rgba(31, 61, 48, .09);
+    }
+    .icon {
+      width: 112px; height: 112px; margin: 0 auto 30px;
+      border-radius: 31px;
+      background: #075b45;
+      display: grid; place-items: center;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+    }
+    .icon span {
+      width: 55px; height: 55px;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(145deg,#a833c7,#7d1aa5);
+      font-size: 34px;
+      color: #fff;
+      line-height: 1;
+    }
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-size: clamp(35px, 6vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -1.6px;
+      font-weight: 750;
+      color: #153d31;
+    }
+    .subtitle {
+      margin: 18px 0 48px;
+      text-align: center;
+      color: #6e756f;
+      font-size: 22px;
+      line-height: 1.35;
+    }
+    .field { margin-bottom: 29px; }
+    label {
+      display: block;
+      margin-bottom: 15px;
+      color: #153d31;
+      font-size: 25px;
+      font-weight: 750;
+      letter-spacing: -.3px;
+    }
+    input, select {
+      width: 100%;
+      height: 86px;
+      border: 2px solid #d7ddd9;
+      border-radius: 22px;
+      background: #fff;
+      padding: 0 27px;
+      color: #173f32;
+      font-size: 22px;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input::placeholder { color: #a9ada9; }
+    input:focus, select:focus {
+      border-color: #12664e;
+      box-shadow: 0 0 0 4px rgba(18,102,78,.10);
+    }
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: "⌄";
+      position: absolute;
+      right: 25px;
+      top: 50%;
+      transform: translateY(-55%);
+      font-size: 32px;
+      color: #0b65c2;
+      pointer-events: none;
+      font-weight: 500;
+    }
+    select { color: #1471c9; padding-right: 58px; }
+    select:valid { color: #173f32; }
+    .submit {
+      width: 100%;
+      height: 91px;
+      margin-top: 2px;
+      border: 0;
+      border-radius: 22px;
+      background: #075b45;
+      color: #fff;
+      font-size: 27px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform .12s, background .12s;
+    }
+    .submit:hover { background: #064f3e; }
+    .submit:active { transform: scale(.99); }
+    .note {
+      margin: 29px 0 0;
+      text-align: center;
+      color: #777d78;
+      font-size: 18px;
+      line-height: 1.45;
+    }
+    .success {
+      display: none;
+      margin-top: 20px;
+      padding: 15px 18px;
+      border-radius: 15px;
+      background: #eaf7f0;
+      color: #075b45;
+      text-align: center;
+      font-weight: 650;
+    }
+    @media (max-width: 560px) {
+      body { padding: 22px 14px 34px; }
+      .card { padding: 40px 28px 30px; border-radius: 31px; }
+      .icon { width: 96px; height: 96px; border-radius: 28px; margin-bottom: 27px; }
+      h1 { font-size: 38px; }
+      .subtitle { font-size: 19px; margin: 14px 0 38px; }
+      label { font-size: 22px; margin-bottom: 12px; }
+      input, select { height: 72px; border-radius: 19px; font-size: 19px; padding: 0 21px; }
+      .submit { height: 78px; border-radius: 19px; font-size: 23px; }
+      .note { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <div class="icon" aria-hidden="true"><span>☪</span></div>
+
+      <h1>Hac Başvuru Formu</h1>
+      <p class="subtitle">Lütfen bilgilerinizi eksiksiz doldurunuz.</p>
+
+      <form id="hacForm"
+            action="https://formsubmit.co/hakyoluacente@gmail.com"
+            method="POST">
+        <input type="hidden" name="_subject" value="Yeni Hac Başvurusu">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="">
+
+        <div class="field">
+          <label for="name">İsim Soyisim</label>
+          <input id="name" name="İsim Soyisim" type="text"
+                 placeholder="Adınız ve soyadınız" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="age">Yaş</label>
+          <input id="age" name="Yaş" type="number"
+                 placeholder="Yaşınız" min="1" max="120" inputmode="numeric" required>
+        </div>
+
+        <div class="field">
+          <label for="job">Meslek</label>
+          <input id="job" name="Meslek" type="text"
+                 placeholder="Mesleğiniz" autocomplete="organization-title" required>
+        </div>
+
+        <div class="field">
+          <label for="hajj">Daha önce Hacca gittiniz mi?</label>
+          <div class="select-wrap">
+            <select id="hajj" name="Daha önce Hacca gittiniz mi?" required>
+              <option value="" selected disabled>Seçiniz</option>
+              <option value="Evet">Evet</option>
+              <option value="Hayır">Hayır</option>
+            </select>
+          </div>
+        </div>
+
+        
+<div class="phone-field" style="margin:12px 0;">
+  <label for="phone-number" style="display:block;margin-bottom:6px;">Telefon numarası</label>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <span style="font-weight:600;white-space:nowrap;">+90</span>
+    <input
+      id="phone-number"
+      name="phone"
+      type="tel"
+      inputmode="tel"
+      autocomplete="tel"
+      placeholder="5XX XXX XX XX"
+      maxlength="10"
+      pattern="[0-9]{10}"
+      style="flex:1;"
+    />
+  </div>
+</div>
+
+<button class="submit" type="submit">Başvuruyu Gönder</button>
+        <div class="success" id="success">Başvurunuz gönderiliyor. Teşekkür ederiz.</div>
+      </form>
+
+      <p class="note">Bu form üzerinden gönderilen bilgiler başvuru değerlendirmesi için kullanılır.</p>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('hacForm');
+    const success = document.getElementById('success');
+
+    form.addEventListener('submit', function () {
+      success.style.display = 'block';
+    });
+  </script>
+</
+body>
+</html>
